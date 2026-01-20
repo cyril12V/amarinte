@@ -17,6 +17,7 @@ class Reference extends Model
         'sector',
         'order',
         'is_active',
+        'latin_text',
     ];
 
     protected $casts = [

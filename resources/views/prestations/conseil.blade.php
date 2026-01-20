@@ -395,7 +395,7 @@
     font-family: 'Jost', sans-serif;
     font-size: 38px;
     font-weight: 300;
-    color: #46454c;
+    color: #72717c;
     margin-bottom: 30px;
     text-align: center;
     letter-spacing: 2px;

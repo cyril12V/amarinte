@@ -13,6 +13,7 @@ use Filament\Tables\Table;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
@@ -48,21 +49,25 @@ class ReferenceResource extends Resource
                     ->maxLength(255)
                     ->label('Nom de l\'entreprise'),
                 TextInput::make('sector')
-                    ->required()
                     ->maxLength(255)
                     ->label('Secteur d\'activité'),
                 TextInput::make('turnover')
-                    ->required()
                     ->maxLength(255)
-                    ->label('Chiffre d\'affaires (par ex: "25M€")'),
+                    ->label('Chiffre d\'affaires (par ex: "25M€")')
+                    ->placeholder('Optionnel'),
                 TextInput::make('employees')
-                    ->required()
                     ->numeric()
-                    ->label('Nombre d\'employés'),
+                    ->label('Nombre d\'employés')
+                    ->placeholder('Optionnel'),
                 TextInput::make('order')
                     ->label('Ordre d\'affichage')
                     ->numeric()
                     ->default(0),
+                Textarea::make('latin_text')
+                    ->label('Texte en latin')
+                    ->rows(4)
+                    ->columnSpanFull()
+                    ->placeholder('Entrez le texte en latin pour cette référence...'),
                 Toggle::make('is_active')
                     ->label('Actif')
                     ->default(true),
@@ -79,6 +84,16 @@ class ReferenceResource extends Resource
                 TextColumn::make('name')
                     ->label('Entreprise')
                     ->searchable(),
+                TextColumn::make('latin_text')
+                    ->label('Texte latin')
+                    ->limit(50)
+                    ->tooltip(function (TextColumn $column): ?string {
+                        $state = $column->getState();
+                        if (strlen($state) <= $column->getCharacterLimit()) {
+                            return null;
+                        }
+                        return $state;
+                    }),
                 TextColumn::make('sector')
                     ->label('Secteur'),
                 TextColumn::make('turnover')

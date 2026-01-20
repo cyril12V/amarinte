@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ReferenceIntroResource\Pages;
+use App\Filament\Resources\ReferenceIntroResource\RelationManagers;
+use App\Models\ReferenceIntro;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class ReferenceIntroResource extends Resource
+{
+    protected static ?string $model = ReferenceIntro::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    
+    protected static ?string $modelLabel = 'Introduction Références';
+    
+    protected static ?string $pluralModelLabel = 'Introductions Références';
+    
+    protected static ?string $navigationLabel = 'Intro Références';
+    
+    protected static ?string $navigationGroup = 'Partenariats';
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\TextInput::make('title')
+                    ->label('Titre')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('Ex: Nos Références'),
+                Forms\Components\Textarea::make('content')
+                    ->label('Contenu')
+                    ->required()
+                    ->rows(6)
+                    ->columnSpanFull()
+                    ->placeholder('Entrez le texte d\'introduction pour la section références...'),
+                Forms\Components\Toggle::make('is_active')
+                    ->label('Actif')
+                    ->default(true),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('title')
+                    ->label('Titre')
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('content')
+                    ->label('Contenu')
+                    ->limit(100)
+                    ->tooltip(function (Tables\Columns\TextColumn $column): ?string {
+                        $state = $column->getState();
+                        if (strlen($state) <= $column->getCharacterLimit()) {
+                            return null;
+                        }
+                        return $state;
+                    }),
+                Tables\Columns\IconColumn::make('is_active')
+                    ->label('Actif')
+                    ->boolean(),
+                Tables\Columns\TextColumn::make('created_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\TextColumn::make('updated_at')
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListReferenceIntros::route('/'),
+            'create' => Pages\CreateReferenceIntro::route('/create'),
+            'edit' => Pages\EditReferenceIntro::route('/{record}/edit'),
+        ];
+    }
+}

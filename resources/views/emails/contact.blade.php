@@ -116,43 +116,48 @@
     <div class="email-container">
         <!-- En-tête -->
         <div class="email-header">
-            <h1>📧 Nouveau Message de Contact</h1>
+            <h1>📧 Nouveau Message de contact</h1>
             <div class="subtitle">AMARINTE - Stratégies de croissance internationale</div>
         </div>
 
         <!-- Corps de l'email -->
         <div class="email-body">
             <p>Bonjour,</p>
-            <p>Vous avez reçu un nouveau message via le formulaire de contact de votre site web AMARINTE.</p>
+            <p>Vous avez reçu un nouveau message via le formulaire de contact.</p>
 
             <!-- Informations du contact -->
             <div class="contact-info">
                 <div class="info-row">
-                    <span class="info-label">👤 Nom :</span>
-                    <span class="info-value"><strong>{{ $nom }}</strong></span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">🙋 Prénom :</span>
+                    <span class="info-label">Prénom :</span>
                     <span class="info-value"><strong>{{ $prenom }}</strong></span>
                 </div>
                 <div class="info-row">
-                    <span class="info-label">📧 Email :</span>
-                    <span class="info-value"><a href="mailto:{{ $email }}" style="color: #72717c; text-decoration: none;">{{ $email }}</a></span>
+                    <span class="info-label">Nom :</span>
+                    <span class="info-value"><strong>{{ $nom }}</strong></span>
                 </div>
+                <div class="info-row">
+                    <span class="info-label">Fonction :</span>
+                    <span class="info-value"><strong>{{ $fonction }}</strong></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Entreprise :</span>
+                    <span class="info-value"><strong>{{ $entreprise }}</strong></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">E-mail :</span>
+                    <span class="info-value"><a href="mailto:{{ $email }}" style="color: #72717c; text-decoration: none;">{{ $email }}</a></span>
+                </div>  
             </div>
 
             <!-- Message -->
             <div class="message-section">
-                <div class="message-label">💬 Message :</div>
+                <div class="message-label">Message :</div>
                 <div class="message-content">
                     {!! nl2br(e($messageContent)) !!}
                 </div>
             </div>
 
-            <!-- Timestamp -->
-            <div class="timestamp">
-                📅 Reçu le {{ date('d/m/Y à H:i:s') }}
-            </div>
+          
         </div>
 
         <!-- Pied de page -->
@@ -160,7 +165,7 @@
             <p style="margin: 0;">
                 <strong>AMARINTE</strong> - Annick SVAY-DELECROIX<br>
                 28 rue de Fleury, 77300 Fontainebleau, France<br>
-                📱 +33 6 12 38 53 89
+                📱 +33 6 12 38 53 89 | 📧 adelecroix@amarinte.com
             </p>
         </div>
     </div>

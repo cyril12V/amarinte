@@ -115,4 +115,10 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+'to' => [
+    'address' => env('TO_EMAIL', 'contact@amarinte.com'),
+    'name' => env('TO_NAME', 'Amarinte'),
+],
+
+
 ];

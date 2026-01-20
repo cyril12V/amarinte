@@ -13,6 +13,7 @@ use Filament\Tables\Table;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
@@ -52,6 +53,11 @@ class PartnershipResource extends Resource
                     ->label('Ordre d\'affichage')
                     ->numeric()
                     ->default(0),
+                Textarea::make('latin_text')
+                    ->label('Texte en latin')
+                    ->rows(4)
+                    ->columnSpanFull()
+                    ->placeholder('Entrez le texte en latin pour ce partenaire...'),
                 Toggle::make('is_active')
                     ->label('Actif')
                     ->default(true),
@@ -68,6 +74,16 @@ class PartnershipResource extends Resource
                 TextColumn::make('name')
                     ->label('Nom')
                     ->searchable(),
+                TextColumn::make('latin_text')
+                    ->label('Texte latin')
+                    ->limit(50)
+                    ->tooltip(function (TextColumn $column): ?string {
+                        $state = $column->getState();
+                        if (strlen($state) <= $column->getCharacterLimit()) {
+                            return null;
+                        }
+                        return $state;
+                    }),
                 TextColumn::make('order')
                     ->label('Ordre'),
                 ToggleColumn::make('is_active')

@@ -15,6 +15,7 @@ class MemoryCard extends Model
         'continent',
         'sector',
         'description',
+        'description_mobile',
         'content',
         'order'
     ];

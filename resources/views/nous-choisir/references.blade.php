@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Nos références - AMARINTE')
+@section('mobile_subtitle', 'Nos références')
 
 @section('footer')
 
@@ -60,7 +61,7 @@
     .header-content {
         width: 100%;
         height: 49vh;
-        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/nos_references.png');
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/nos_references.webp');
         background-size: 100% auto;
         background-position: center;
         background-repeat: no-repeat;
@@ -68,6 +69,107 @@
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .header-title {
+        font-family: 'AUDREY', 'Jost', sans-serif;
+        font-size: 42px;
+        color: white;
+        letter-spacing: 4px;
+        font-weight: normal;
+        text-transform: uppercase;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 4px 15px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.8);
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .header-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: white;
+        border-radius: 3px;
+    }
+    
+    /* Header mobile spécifique */
+    .mobile-page-header {
+        display: none;
+        background: linear-gradient(135deg, #72717c 0%, #5c9bd6 100%);
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+        margin-top: 50px;
+        min-height: 100px;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .mobile-page-title {
+        font-family: 'AUDREY', 'Jost', sans-serif;
+        font-size: 22px;
+        color: white;
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Image intro prestation - cachée sur desktop */
+    .prestation-intro-image.mobile-only {
+        display: none;
+    }
+
+    /* Règles d'affichage desktop/mobile */
+    .mobile-only {
+        display: none;
+    }
+
+    /* Adaptation mobile */
+    @media (max-width: 768px) {
+        .mobile-page-header {
+            display: flex !important;
+        }
+        
+        /* Masquer le header desktop sur mobile */
+        .references-header,
+        .excellence-header {
+            display: none !important;
+        }
+        
+        .header-content {
+            display: none;
+        }
+        
+        .header-title {
+            font-size: 22px;
+            padding: 20px;
+        }
+
+        /* Image intro prestation - visible sur mobile */
+        .prestation-intro-image.mobile-only {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+        }
+        
+        .prestation-intro-image.mobile-only img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .mobile-only {
+            display: block !important;
+        }
     }
 
     .header-title {
@@ -151,7 +253,7 @@
     
     /* Section Références */
     .references-section {
-        padding: 3rem 0;
+        padding: 2rem 0;
         background-color: var(--lightest);
         position: relative;
     }
@@ -169,6 +271,26 @@
         position: relative;
         z-index: 2;
     }
+
+    /* Styles pour le texte introductif */
+    .references-intro {
+        max-width: 800px;
+        margin: 0 auto 3rem;
+        text-align: left;
+        padding: 0 2rem;
+    }
+
+    .references-intro p {
+        margin-bottom: 0;
+        font-style: normal;
+        font-size: 19px;
+        font-family: 'Jost', sans-serif;
+        font-weight: 300;
+        color: #333;
+        position: relative;
+        padding-left: 1.9rem;
+        margin-left: -9%;
+    }
     
     .section-title {
         font-family: 'Jost', sans-serif;
@@ -183,13 +305,13 @@
     }
     
     /* Carousel amélioré */
-    .references-carousel {
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-        margin: 2rem auto;
-        padding-bottom: 4rem;
-    }
+        .references-carousel {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            margin: 2rem auto;
+            padding-bottom: 4rem;
+        }
     
     .carousel-track {
         display: flex;
@@ -203,17 +325,18 @@
     }
     
     .reference-card {
-        flex: 0 0 calc(33.333% - 2rem);
+        flex: 0 0 280px;
         background-color: var(--white);
         border-radius: var(--radius-md);
         box-shadow: var(--shadow-md);
         margin: 0 1rem;
-        padding: 2rem;
+        padding: 1.5rem 1.2rem 1rem 1.2rem;
         text-align: center;
         transition: var(--transition);
         transform: scale(0.98);
         opacity: 0.9;
-        min-width: 250px;
+        min-width: 280px;
+        max-width: 280px;
         position: relative;
         overflow: hidden;
     }
@@ -245,10 +368,10 @@
     }
     
     .reference-logo {
-        width: 120px;
-        height: 60px;
+        width: 100px;
+        height: 50px;
         object-fit: contain;
-        margin: 0 auto 1.5rem;
+        margin: 0 auto 1rem;
         filter: grayscale(0.3);
         transition: filter 0.3s ease;
     }
@@ -260,24 +383,26 @@
     .reference-name {
         font-family: 'Jost', sans-serif;
         font-weight: 500;
-        font-size: 1.1rem;
+        font-size: 1rem;
         color: var(--dark);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.4rem;
+        line-height: 1.3;
     }
     
     .reference-info {
         font-family: 'Jost', sans-serif;
         font-weight: 300;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         color: var(--light-text);
-        margin-bottom: 1rem;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
     }
     
     .reference-stats {
         display: flex;
         justify-content: space-around;
-        margin-top: 1.5rem;
-        padding-top: 1.5rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
         border-top: 1px solid rgba(0, 0, 0, 0.05);
     }
     
@@ -288,7 +413,7 @@
     .stat-value {
         font-family: 'Jost', sans-serif;
         font-weight: 600;
-        font-size: 1.2rem;
+        font-size: 1rem;
         color: var(--primary);
         margin-bottom: 0.2rem;
     }
@@ -296,7 +421,7 @@
     .stat-label {
         font-family: 'Jost', sans-serif;
         font-weight: 300;
-        font-size: 0.85rem;
+        font-size: 0.75rem;
         color: var(--light-text);
     }
     
@@ -440,7 +565,9 @@
     /* Responsive amélioré */
     @media (max-width: 1200px) {
         .reference-card {
-            flex: 0 0 calc(50% - 2rem);
+            flex: 0 0 280px;
+            min-width: 280px;
+            max-width: 280px;
         }
     }
     
@@ -458,9 +585,13 @@
             font-size: 7rem;
         }
         
+        .references-section {
+            padding: 0;
+        }
+        
         .references-carousel {
             width: 100%;
-            padding-bottom: 3rem;
+            padding-bottom: 1.5rem;
             margin: 1rem 0;
         }
         
@@ -469,10 +600,26 @@
         }
         
         .reference-card {
-            flex: 0 0 calc(85% - 1rem);
+            flex: 0 0 calc(60% - 2rem);
             margin: 0 0.5rem;
-            min-width: 280px;
-            max-width: 320px;
+            min-width: 160px;
+            max-width: 190px;
+            padding: 1rem;
+        }
+        
+        .reference-logo {
+            width: 70px;
+            height: 35px;
+        }
+        
+        .reference-name {
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .reference-info {
+            font-size: 0.75rem;
+            margin-bottom: 0.6rem;
         }
         
         .carousel-controls {
@@ -522,6 +669,18 @@
         .reference-card.active:hover {
             transform: scale(1.02);
         }
+        .references-intro p { 
+    margin-bottom: 0;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.4;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    color: #333;
+    position: relative;
+    padding-left: 1.9rem;
+    margin-left: -9%;
+}
     }
     
     @media (max-width: 576px) {
@@ -538,16 +697,30 @@
             opacity: 0.02;
         }
         
+        .carousel-track {
+            gap: 1rem;
+        }
+        
         .reference-card {
-            flex: 0 0 calc(90% - 1rem);
-            min-width: 260px;
-            max-width: 300px;
-            padding: 1.5rem;
+            flex: 0 0 calc(60% - 2rem);
+            min-width: 160px;
+            max-width: 190px;
+            padding: 1rem;
         }
         
         .reference-logo {
-            width: 100px;
-            height: 50px;
+            width: 70px;
+            height: 35px;
+        }
+        
+        .reference-name {
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .reference-info {
+            font-size: 0.75rem;
+            margin-bottom: 0.6rem;
         }
         
         .carousel-button {
@@ -682,17 +855,36 @@
 @endsection
 
 @section('content')
+<!-- Header mobile spécifique -->
+<div class="mobile-page-header">
+    <h1 class="mobile-page-title">{{ $referenceIntro ? $referenceIntro->title : 'Nos références' }}</h1>
+</div>
+
 <!-- Header -->
-<header class="references-header">
+<header class="excellence-header">
     <div class="header-pattern"></div>
     <div class="header-content">
-        <h1 class="header-title">Nos références</h1>
+        <h1 class="header-title">{{ $referenceIntro ? $referenceIntro->title : 'Nos références' }}</h1>
     </div>
 </header>
+
+<!-- Image mobile sous header -->
+<div class="prestation-intro-image mobile-only">
+    <img src="{{ asset('images/mobile/reference.png') }}" alt="Nos références">
+</div>
 
 <!-- Section Références Clients -->
 <section class="references-section">
     <div class="references-container">
+        <!-- Texte introductif -->
+        <div class="references-intro">
+            @if($referenceIntro)
+                <p>{{ $referenceIntro->content }}</p>
+            @else
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            @endif
+        </div>
+        
         <div class="references-carousel" id="references-carousel">
             <div class="carousel-track">
                 <!-- Chaque carte est une référence client -->
@@ -706,17 +898,25 @@
                         </div>
                     @endif
                     <h3 class="reference-name">{{ $reference->name }}</h3>
-                    <p class="reference-info">{{ $reference->sector }}</p>
+                    @if($reference->sector)
+                        <p class="reference-info">{{ $reference->sector }}</p>
+                    @endif
+                    @if($reference->turnover || $reference->employees)
                     <div class="reference-stats">
+                        @if($reference->turnover)
                         <div class="stat-item">
                             <div class="stat-value">{{ $reference->turnover }}</div>
                             <div class="stat-label">Chiffre d'affaires</div>
                         </div>
+                        @endif
+                        @if($reference->employees)
                         <div class="stat-item">
                             <div class="stat-value">{{ $reference->employees }}</div>
                             <div class="stat-label">Employés</div>
                         </div>
+                        @endif
                     </div>
+                    @endif
                 </div>
                 @endforeach
             </div>

@@ -43,7 +43,8 @@ class WelcomeController extends Controller
      */
     public function who()
     {
-        return view('nous-choisir.qui-sommes-nous');
+        $aboutPage = \App\Models\AboutPage::getContent();
+        return view('nous-choisir.qui-sommes-nous', compact('aboutPage'));
     }
 
     /**
@@ -51,7 +52,9 @@ class WelcomeController extends Controller
      */
     public function excellence()
     {
-        return view('nous-choisir.nos-points-excellence');
+        // Récupérer les 3 premiers points d'excellence actifs, triés par ordre
+        $excellences = \App\Models\Excellence::active()->ordered()->take(3)->get();
+        return view('nous-choisir.nos-points-excellence', compact('excellences'));
     }
 
     /**
@@ -102,4 +105,12 @@ class WelcomeController extends Controller
     }
 
     // Méthodes pour les vues "Nous choisir"
+
+    /**
+     * Affiche la page des mentions légales
+     */
+    public function mentionsLegales()
+    {
+        return view('mentions-legales');
+    }
 }

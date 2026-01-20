@@ -194,6 +194,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       color: white; /* Text in white */
+      font-style: italic !important;
     }
 
     .carousel-overlay h1 {
@@ -208,6 +209,26 @@
     }
     
     @media (max-width: 768px) {
+      .mobile-hero-header {
+        display: block !important;
+        background: #72717c;
+        padding: 40px 20px 50px;
+        text-align: center;
+        position: relative;
+        margin-top: 0;
+        align-items: center;
+
+      }
+      
+      .navbar {
+        left: 0;
+        height: 60px;
+        background: #72717c;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      
       .carousel-text {
         font-size: 30px;
       }
@@ -1005,7 +1026,7 @@
       <!-- FORMATION -->
       <a href="#" class="service-card">
         <div class="service-icon">
-          <img src="graine.png" alt="Formation">
+          <img src="graine.webp" alt="Formation">
         </div>
         <div class="service-content">
           <h3 class="service-title">Formation</h3>

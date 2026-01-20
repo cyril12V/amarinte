@@ -20,7 +20,7 @@
 .contact-hero-image {
     width: 100%;
     height: 40vh;
-    background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/section_contact.png');
+    background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/section_contact.webp');
     background-size: 100% auto;
     background-position: center;
     background-repeat: no-repeat;
@@ -308,14 +308,18 @@ textarea.form-control {
 .contact-info {
     flex: 1;
     min-width: 280px;
+    height: 500px;
     background-color: var(--secondary-color);
     border-radius: 15px;
-    padding: 40px;
+    padding: 50px 40px;
     color: white;
     text-align: center;
     box-shadow: 0 15px 35px rgba(0,0,0,0.1);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .contact-info::before {
@@ -330,21 +334,33 @@ textarea.form-control {
 }
 
 .contact-info-logo {
-    margin-bottom: 25px;
+    margin: 0 auto 25px auto;
     position: relative;
     z-index: 1;
+    display: flex
+;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border: 10px solid white;
+    border-radius: 50%;
+    padding: 20px;
+    /* box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2); */
+    width: 120px;
+    height: 120px;
+    border: 8px solid #5c9bd6;
+    border-radius: 50%;
+    padding: 15px;
 }
 
 .contact-info-logo img {
-    height: 60px;
-    width: auto;
-    filter: brightness(0) invert(1);
-    transition: transform 0.3s ease;
+    max-width: 80%;
+    max-height: 110%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
 }
 
-.contact-info-logo:hover img {
-    transform: scale(1.1);
-}
 
 .info-title {
     font-family: 'AUDREY', 'Jost', sans-serif;
@@ -368,12 +384,32 @@ textarea.form-control {
     z-index: 1;
 }
 
-.contact-phone {
+.contact-email {
     font-weight: 600;
-    color: var(--primary-color);
+    color: white;
     display: block;
     margin-top: 10px;
     font-size: 18px;
+}
+
+.contact-email i {
+    color: white;
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.contact-phone {
+    font-weight: 600;
+    color: white;
+    display: block;
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+.contact-phone i {
+    color: white;
+    margin-right: 8px;
+    font-size: 16px;
 }
 
 /* Section réseaux sociaux */
@@ -463,6 +499,7 @@ textarea.form-control {
     /* Main section mobile */
     .contact-main {
         padding: 40px 0;
+        margin-top: -60px;
     }
     
     .contact-container {
@@ -557,8 +594,61 @@ textarea.form-control {
         box-sizing: border-box;
     }
     
+    /* Médaillon logo mobile - même taille que page d'accueil */
+    .contact-info-logo {
+        background-color: white;
+        border: 8px solid #5c9bd6;
+        border-radius: 50%;
+        padding: 27px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 60px;
+        height: 60px;
+        box-shadow: 0 0 8px rgba(0, 0, 0, 0.18);
+        overflow: visible;
+        margin: 25px auto 25px auto;
+        /* Animation au chargement */
+        animation: medallionEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    @keyframes medallionEntrance {
+        0% {
+            transform: scale(0) rotate(-180deg);
+            opacity: 0;
+        }
+        50% {
+            transform: scale(1.15) rotate(10deg);
+        }
+        75% {
+            transform: scale(0.95) rotate(-5deg);
+        }
+        100% {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+    }
+    
     .contact-info-logo img {
-        height: 50px;
+        width: 72px !important;
+        height: 101px !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain;
+        display: block;
+        /* Animation de l'image du logo */
+        animation: logoFadeIn 0.8s ease-out 0.4s backwards;
+    }
+    
+    @keyframes logoFadeIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
     }
     
     .info-title {
@@ -758,5 +848,36 @@ textarea.form-control {
     input[type="email"],
     textarea {
         font-size: 16px;
+    }
+    
+    /* Masquer le header mobile sur la page contact */
+    .mobile-page-header {
+        display: none !important;
+    }
+    
+    /* Afficher l'image d'intro sur mobile */
+    .contact-intro-image.mobile-only {
+        display: block !important;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto 20px auto;
+        overflow: hidden;
+    }
+    
+    .contact-intro-image.mobile-only img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+    
+    .mobile-only {
+        display: block !important;
+    }
+    
+    /* Réorganiser : infos en premier, formulaire ensuite */
+    .contact-content {
+        display: flex;
+        flex-direction: column-reverse;
     }
 } 

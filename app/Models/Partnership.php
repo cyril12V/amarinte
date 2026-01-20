@@ -14,6 +14,7 @@ class Partnership extends Model
         'logo',
         'order',
         'is_active',
+        'latin_text',
     ];
 
     protected $casts = [

@@ -6,8 +6,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -44,5 +46,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Détermine si l'utilisateur peut accéder à Filament
+     * 
+     * Sécurisé pour les emails admin autorisés
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        // Autoriser admin@amarinte.com et admin@admin.com
+        return in_array($this->email, ['admin@amarinte.com', 'admin@admin.com']);
     }
 }

@@ -1,6 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Nos points d\'excellence - AMARINTE')
+@section('title', 'Nos points d\'excellence - AMARINTE | Expertise en stratégie internationale')
+@section('description', 'Découvrez les points d\'excellence d\'AMARINTE : expertise approfondie, réactivité maximale, solutions sur mesure, accompagnement continu, innovation et réseau international pour votre développement export.')
+@section('keywords', 'points excellence AMARINTE, expertise internationale, conseil export, innovation, accompagnement continu, solutions sur mesure, réseau international, PME ETI')
+@section('og_title', 'Points d\'excellence AMARINTE - Expertise en stratégie internationale')
+@section('og_description', 'Expertise approfondie, réactivité maximale et solutions sur mesure : découvrez pourquoi choisir AMARINTE pour votre développement international.')
+@section('twitter_title', 'Points d\'excellence AMARINTE')
+@section('twitter_description', 'Expertise en stratégie internationale : solutions sur mesure, accompagnement continu et réseau international pour votre croissance export.')
+@section('mobile_subtitle', 'Nos points d\'excellence')
 
 @section('footer')
 
@@ -55,7 +62,7 @@
     .header-content {
         width: 100%;
         height: 40vh;
-        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('../images/nos_points_excellence.png');
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('../images/nos_points_excellence.webp');
         background-size: 100% auto;
         background-position: center;
         background-repeat: no-repeat;
@@ -66,13 +73,13 @@
     }
 
     .header-title {
-        font-family: 'Jost', sans-serif;
+        font-family: 'AUDREY', 'Jost', sans-serif;
         font-size: 42px;
         color: white;
         letter-spacing: 4px;
         font-weight: normal;
         text-transform: uppercase;
-        text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+        text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 4px 15px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.8);
         margin-bottom: 15px;
         position: relative;
         display: inline-block;
@@ -103,12 +110,15 @@
         padding: 0 2rem;
     }
     
-    /* Grille optimisée pour les points d'excellence */
+    /* Grille optimisée pour les points d'excellence - 3 colonnes */
     .excellence-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        gap: 2.5rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
         margin-top: 1rem;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
     }
     
     /* Carte avec design amélioré pour chaque point d'excellence */
@@ -136,9 +146,6 @@
     .excellence-item:nth-child(1) { animation-delay: 0.1s; }
     .excellence-item:nth-child(2) { animation-delay: 0.2s; }
     .excellence-item:nth-child(3) { animation-delay: 0.3s; }
-    .excellence-item:nth-child(4) { animation-delay: 0.4s; }
-    .excellence-item:nth-child(5) { animation-delay: 0.5s; }
-    .excellence-item:nth-child(6) { animation-delay: 0.6s; }
     
     /* Accent de couleur dynamique */
     .excellence-item::before {
@@ -186,27 +193,28 @@
     
     /* Icône avec animation plus légère */
     .excellence-icon {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        position: relative;
         width: 80px;
         height: 80px;
-        background: var(--primary-light);
-        border-radius: var(--radius-full);
-        margin-bottom: 1.5rem;
-        position: relative;
-        transition: transform 0.3s ease;
-        border: 1px solid rgba(58, 123, 213, 0.1);
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+        border-radius: 50%;
+        border: 4px solid var(--accent-blue);
+        box-shadow: 0 4px 15px rgba(92, 155, 214, 0.2);
+        transition: all 0.3s ease;
     }
     
     .excellence-item:nth-child(even) .excellence-icon {
-        background: var(--secondary-light);
-        border: 1px solid rgba(54, 179, 126, 0.1);
+        background-color: white;
+        border: 4px solid var(--accent-blue);
     }
     
     .excellence-item:nth-child(3n) .excellence-icon {
-        background: var(--third-light);
-        border: 1px solid rgba(127, 127, 127, 0.1);
+        background-color: white;
+        border: 4px solid var(--accent-blue);
     }
     
     .excellence-item:hover .excellence-icon {
@@ -249,6 +257,15 @@
         transition: var(--transition);
     }
     
+    .excellence-icon img {
+        width: 50px;
+        height: 50px;
+        object-fit: contain;
+        transition: var(--transition);
+        position: relative;
+        z-index: 2;
+    }
+    
     .excellence-item:nth-child(even) .excellence-icon svg {
         fill: var(--secondary);
     }
@@ -263,23 +280,21 @@
     
     /* Style de titre amélioré */
     .excellence-title {
-        font-family: 'Jost', sans-serif;
-        font-size: 1.6rem;
-        color: var(--dark);
-        margin-bottom: 1.2rem;
-        position: relative;
-        padding-bottom: 1rem;
-        font-weight: 300;
-        letter-spacing: 0.5px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 1.6rem;
+    color: var(--dark);
+    position: relative;
+    letter-spacing: 1px;
     }
     
     .excellence-title::after {
         content: '';
         position: absolute;
-        bottom: 0;
+        bottom: -8px;
         left: 0;
         width: 40px;
-        height: 3px;
+        height: 2px;
         background-color: var(--primary);
         border-radius: var(--radius-full);
         transition: var(--transition);
@@ -299,10 +314,11 @@
     
     /* Texte descriptif optimisé */
     .excellence-text {
-        font-size: 1.05rem;
+        font-size: 19px;
         line-height: 1.7;
         color: var(--light-text);
     }
+
     
     /* Animations améliorées */
     @keyframes fadeIn {
@@ -328,7 +344,7 @@
     /* Design responsive soigné */
     @media (max-width: 1200px) {
         .excellence-grid {
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
         }
     }
@@ -343,74 +359,244 @@
         }
         
         .excellence-grid {
+            grid-template-columns: 1fr;
             gap: 1.5rem;
         }
+
+        .excellence-text {
+        font-size: 15px;
+        line-height: 1.4;
+        color: var(--light-text);
+    }
     }
     
+    /* Header mobile spécifique */
+    .mobile-page-header {
+        display: none;
+        background: linear-gradient(135deg, #72717c 0%, #5c9bd6 100%);
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+        margin-top: 50px;
+        min-height: 100px;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .mobile-page-title {
+        font-family: 'AUDREY', 'Jost', sans-serif;
+        font-size: 22px;
+        color: white;
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Image intro prestation - cachée sur desktop */
+    .prestation-intro-image.mobile-only {
+        display: none;
+    }
+
+    /* Règles d'affichage desktop/mobile */
+    .mobile-only {
+        display: none;
+    }
+
     @media (max-width: 768px) {
+        .mobile-page-header {
+            display: flex !important;
+        }
+        
+        .mobile-hero-header {
+            display: block !important;
+            background: #72717c;
+            padding: 40px 20px 10px;
+            text-align: center;
+            position: relative;
+            margin-bottom: revert-layer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Image intro prestation - visible sur mobile */
+        .prestation-intro-image.mobile-only {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+        }
+        
+        .prestation-intro-image.mobile-only img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .mobile-only {
+            display: block !important;
+        }
+        
+        .navbar {
+            left: 0;
+            height: 60px;
+            background: #72717c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        /* Masquer le header desktop sur mobile */
         .excellence-header {
-            height: 350px;
-            padding-top: 90px;
+            display: none !important;
+        }
+        
+        .header-content {
+            height: 25vh;
+            background-size: cover !important;
+            background-position: center !important;
         }
         
         .header-title {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 22px;
+            padding: 20px;
         }
         
         .excellence-main {
-            padding: 4rem 0;
+            padding: 0;
+            position: static;
+        }
+        
+        .excellence-container {
+            padding: 30px 15px;
+            margin-top: 0;
+            position: static;
+            z-index: auto;
         }
         
         .excellence-grid {
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 0;
+        }
+        
+        .excellence-item {
+            padding: 25px 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .excellence-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 60%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5z' fill='%233a7bd5' fill-opacity='0.025' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-size: 120%;
+            background-position: bottom right;
+            z-index: 0;
+            opacity: 1;
+            pointer-events: none;
+        }
+        
+        .excellence-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
         }
         
         .excellence-icon {
             width: 70px;
             height: 70px;
-        }
-        
-        .excellence-title {
-            font-size: 1.4rem;
-        }
-    }
-    
-    @media (max-width: 480px) {
-        .header-title {
-            font-size: 2.2rem;
-        }
-        
-        .excellence-item {
-            padding: 1.8rem;
-        }
-        
-        .excellence-grid {
-            grid-template-columns: 1fr;
-        }
-        
-        .excellence-icon {
-            width: 65px;
-            height: 65px;
-            margin-bottom: 1.2rem;
+            margin-bottom: 8px;
         }
         
         .excellence-icon svg {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .excellence-icon img {
+            width: 40px;
+            height: 40px;
         }
         
         .excellence-title {
-            font-size: 1.3rem;
-            padding-bottom: 0.8rem;
-            margin-bottom: 1rem;
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            color: var(--dark);
+            position: relative;
+            letter-spacing: 1px;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .excellence-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+          .excellence-text {
+        font-size: 15px;
+        line-height: 1.4;
+        color: var(--light-text);
+    }
+    }
+    
+    @media (max-width: 480px) {
+        .excellence-main::after {
+            font-size: 20px;
+            letter-spacing: 1.5px;
+        }
+        
+        .excellence-container {
+            padding: 0 12px;
+            margin-top: -140px;
+        }
+        
+        .excellence-item {
+            padding: 20px 15px;
+        }
+        
+        .excellence-icon {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .excellence-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+        
+        .excellence-icon img {
+            width: 35px;
+            height: 35px;
+        }
+        
+        .excellence-title {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            color: var(--dark);
+            position: relative;
+            letter-spacing: 1px;
         }
         
         .excellence-text {
-            font-size: 1rem;
+            font-size: 13px;
         }
     }
 </style>
@@ -464,6 +650,11 @@
 @endsection
 
 @section('content')
+<!-- Header mobile spécifique -->
+<div class="mobile-page-header">
+    <h1 class="mobile-page-title">Nos points d'excellence</h1>
+</div>
+
 <!-- Header -->
 <header class="excellence-header">
     <div class="header-pattern"></div>
@@ -472,83 +663,58 @@
     </div>
 </header>
 
+<!-- Image mobile sous header -->
+<div class="prestation-intro-image mobile-only">
+    <img src="{{ asset('images/mobile/nospointsdexcellence.png') }}" alt="Nos points d'excellence">
+</div>
+
 <!-- Section principale avec cartes dynamiques -->
 <section class="excellence-main">
     <div class="excellence-container">
         <div class="excellence-grid">
-            <!-- Point d'excellence 1 -->
+            @forelse($excellences as $excellence)
+            <!-- Point d'excellence : {{ $excellence->title }} -->
             <div class="excellence-item">
                 <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21,5H3C2.447,5,2,5.448,2,6v12c0,0.552,0.447,1,1,1h18c0.553,0,1-0.448,1-1V6C22,5.448,21.553,5,21,5z M20,17H4V7h16V17z"/>
-                        <path d="M12,9c1.654,0,3,1.346,3,3s-1.346,3-3,3s-3-1.346-3-3S10.346,9,12,9z"/>
-                    </svg>
+                    @if($excellence->icon && str_starts_with($excellence->icon, 'pointexcellence/'))
+                        <img src="{{ asset('images/' . $excellence->icon) }}" alt="{{ $excellence->title }}">
+                    @elseif($excellence->icon)
+                        <img src="{{ asset('storage/' . $excellence->icon) }}" alt="{{ $excellence->title }}">
+                    @else
+                        <img src="{{ asset('images/pointexcellence/profondeur_de_champ.png') }}" alt="{{ $excellence->title }}">
+                    @endif
                 </div>
-                <h3 class="excellence-title">Expertise approfondie</h3>
+                <h3 class="excellence-title">{{ $excellence->title }}</h3>
+                <p class="excellence-text">{{ $excellence->description }}</p>
+            </div>
+            @empty
+            <!-- Points d'excellence par défaut si aucun n'est trouvé dans la base de données -->
+            <div class="excellence-item">
+                <div class="excellence-icon">
+                    <img src="{{ asset('images/pointexcellence/profondeur_de_champ.png') }}" alt="Profondeur de champ">
+                </div>
+                <h3 class="excellence-title">Profondeur de champ</h3>
                 <p class="excellence-text">Notre équipe pluridisciplinaire possède une connaissance inégalée des marchés internationaux et des dynamiques transculturelles. Nous apportons des insights stratégiques qui vous permettent de prendre des décisions éclairées et optimales pour votre développement.</p>
             </div>
             
-            <!-- Point d'excellence 2 -->
             <div class="excellence-item">
                 <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M12,20c-4.411,0-8-3.589-8-8s3.589-8,8-8 s8,3.589,8,8S16.411,20,12,20z"/>
-                        <path d="M13 7L11 7 11 13 17 13 17 11 13 11z"/>
-                    </svg>
+                    <img src="{{ asset('images/pointexcellence/solutions_actionnables.png') }}" alt="Solutions actionnables">
                 </div>
-                <h3 class="excellence-title">Réactivité maximale</h3>
-                <p class="excellence-text">Dans un environnement commercial en perpétuelle évolution, notre capacité d'adaptation et notre réactivité font toute la différence. Nous vous garantissons des délais d'intervention optimaux et une flexibilité sans compromis pour répondre à vos besoins urgents.</p>
-            </div>
-            
-            <!-- Point d'excellence 3 -->
-            <div class="excellence-item">
-                <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19,5h-2V3c0-0.552-0.447-1-1-1H8C7.447,2,7,2.448,7,3v2H5C3.895,5,3,5.895,3,7v12c0,1.105,0.895,2,2,2h14 c1.105,0,2-0.895,2-2V7C21,5.895,20.105,5,19,5z M9,4h6v1H9V4z M19,19H5V7h14V19z"/>
-                        <path d="M12,9c-1.657,0-3,1.343-3,3s1.343,3,3,3s3-1.343,3-3S13.657,9,12,9z"/>
-                    </svg>
-                </div>
-                <h3 class="excellence-title">Solutions sur mesure</h3>
+                <h3 class="excellence-title">Solutions actionnables</h3>
                 <p class="excellence-text">Chaque entreprise est unique, c'est pourquoi nous concevons des stratégies personnalisées qui s'alignent parfaitement avec vos objectifs et votre culture d'entreprise. Nos approches sur mesure garantissent une mise en œuvre efficace et des résultats tangibles.</p>
             </div>
-            <!-- Point d'excellence 4 -->
+            
             <div class="excellence-item">
                 <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20,2H4C2.9,2,2,2.9,2,4v16c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V4C22,2.9,21.1,2,20,2z M20,20H4V4h16V20z"/>
-                        <path d="M7,12h2v2H7V12z M11,12h2v2h-2V12z M15,12h2v2h-2V12z M7,8h2v2H7V8z M11,8h2v2h-2V8z M15,8h2v2h-2V8z M7,16h2v2H7V16z M11,16h2v2h-2V16z M15,16h2v2h-2V16z"/>
-                    </svg>
+                    <img src="{{ asset('images/pointexcellence/r&d_permanente.png') }}" alt="R&D permanente">
                 </div>
-                <h3 class="excellence-title">Accompagnement continu</h3>
-                <p class="excellence-text">Notre engagement ne s'arrête pas à la livraison d'une mission. Nous assurons un suivi régulier et maintenons une communication transparente pour garantir la pérennité de vos succès. Notre approche collaborative crée une relation de confiance durable.</p>
-            </div>
-
-            <!-- Point d'excellence 5 -->
-            <div class="excellence-item">
-                <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12,2C6.48,2,2,6.48,2,12s4.48,10,10,10s10-4.48,10-10S17.52,2,12,2z M12,20c-4.41,0-8-3.59-8-8s3.59-8,8-8s8,3.59,8,8 S16.41,20,12,20z"/>
-                        <path d="M11,7h2v7h-2V7z M11,15h2v2h-2V15z"/>
-                    </svg>
-                </div>
-                <h3 class="excellence-title">Innovation constante</h3>
+                <h3 class="excellence-title">R&D permanente</h3>
                 <p class="excellence-text">Nous investissons continuellement dans la recherche et le développement de nouvelles méthodologies. Notre veille active des tendances internationales nous permet de vous proposer des solutions innovantes et adaptées aux évolutions du marché.</p>
             </div>
-
-            <!-- Point d'excellence 6 -->
-            <div class="excellence-item">
-                <div class="excellence-icon">
-                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16,2H8C6.9,2,6,2.9,6,4v16c0,1.1,0.9,2,2,2h8c1.1,0,2-0.9,2-2V4C18,2.9,17.1,2,16,2z M16,20H8V4h8V20z"/>
-                        <path d="M12,17c0.6,0,1-0.4,1-1s-0.4-1-1-1s-1,0.4-1,1S11.4,17,12,17z"/>
-                    </svg>
-                </div>
-                <h3 class="excellence-title">Réseau international</h3>
-                <p class="excellence-text">Notre vaste réseau de partenaires et d'experts locaux nous permet d'offrir une couverture mondiale. Cette présence internationale garantit une compréhension approfondie des marchés locaux et facilite vos démarches d'expansion.</p>
-            </div>
+            @endforelse
         </div>
     </div>
 </section>
 
-@endsection 
-
+@endsection

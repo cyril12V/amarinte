@@ -99,10 +99,16 @@
             <!-- Récapitulatif -->
             <div class="contact-details">
                 <div class="info-row">
-                    <strong>Nom :</strong> {{ $nom }} {{ $prenom }}
+                    <strong>Nom :</strong> {{ $prenom }} {{ $nom }}
                 </div>
                 <div class="info-row">
-                    <strong>Email :</strong> {{ $email }}
+                    <strong>Fonction :</strong> {{ $fonction }}
+                </div>
+                <div class="info-row">
+                    <strong>Entreprise :</strong> {{ $entreprise }}
+                </div>
+                <div class="info-row">
+                    <strong>E-mail :</strong> {{ $email }}
                 </div>
                 <div class="info-row" style="margin-top: 15px;">
                     <strong>Votre message :</strong>
@@ -116,7 +122,7 @@
 
             <div class="signature">
                 <p>Cordialement,<br>
-                <strong>L'équipe AMARINTE</strong></p>
+                <p> Annick SVAY-DELECROIX</p>
             </div>
         </div>
 
@@ -125,7 +131,7 @@
             <p style="margin: 0;">
                 <strong>AMARINTE</strong> - Annick SVAY-DELECROIX<br>
                 28 rue de Fleury, 77300 Fontainebleau, France<br>
-                📱 +33 6 12 38 53 89 | 📧 contact@elmdigitalagency.fr
+                📱 +33 6 12 38 53 89 | 📧 adelecroix@amarinte.com
             </p>
         </div>
     </div>

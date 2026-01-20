@@ -86,7 +86,8 @@ class PrestationResource extends Resource
                                     ->label('Image de la carte')
                                     ->image()
                                     ->directory('memory-cards')
-                                    ->required(),
+                                    ->nullable()
+                                    ->helperText('Optionnel - Si aucune image n\'est fournie, un fond blanc sera affiché.'),
                                 Select::make('continent')
                                     ->label('Continent')
                                     ->options([
@@ -102,15 +103,53 @@ class PrestationResource extends Resource
                                     ->label('Secteur d\'activité')
                                     ->required()
                                     ->placeholder('ex: Agroalimentaire')
-                                    ->maxLength(255),
+                                    ->maxLength(255)
+                                    ->helperText('💡 Astuce : Si vous voulez que le titre se mette sur 2 lignes, utilisez un retour à la ligne (Shift+Entrée). Ex: "Modélisation environnement" + retour à la ligne + "partie"'),
                                 Textarea::make('description')
-                                    ->label('Description courte (verso de la carte)')
+                                    ->label('Description DESKTOP (verso de la carte - version ordinateur)*')
                                     ->required()
-                                    ->maxLength(400)
-                                    ->rows(3),
+                                    ->maxLength(265)
+                                    ->rows(5)
+                                    ->live(onBlur: false)
+                                    ->afterStateUpdated(function ($state, $set) {
+                                        if (strlen($state) > 265) {
+                                            $set('description', substr($state, 0, 265));
+                                        }
+                                    })
+                                    ->helperText(function ($state) {
+                                        $length = strlen($state ?? '');
+                                        return "📱 VERSION ORDINATEUR : {$length}/265 caractères maximum";
+                                    })
+                                    ->reactive()
+                                    ->extraAttributes([
+                                        'onkeypress' => 'return this.value.length < 265',
+                                        'onpaste' => 'setTimeout(() => { if(this.value.length > 265) this.value = this.value.substring(0, 265); this.dispatchEvent(new Event("input", { bubbles: true })); }, 0)',
+                                    ]),
+                                Textarea::make('description_mobile')
+                                    ->label('Description MOBILE (verso de la carte - version mobile)*')
+                                    ->required()
+                                    ->maxLength(50)
+                                    ->rows(3)
+                                    ->live(onBlur: false)
+                                    ->afterStateUpdated(function ($state, $set) {
+                                        if (strlen($state) > 50) {
+                                            $set('description_mobile', substr($state, 0, 50));
+                                        }
+                                    })
+                                    ->helperText(function ($state) {
+                                        $length = strlen($state ?? '');
+                                        return "📱 VERSION MOBILE : {$length}/50 caractères maximum (beaucoup plus court !)";
+                                    })
+                                    ->reactive()
+                                    ->extraAttributes([
+                                        'onkeypress' => 'return this.value.length < 50',
+                                        'onpaste' => 'setTimeout(() => { if(this.value.length > 50) this.value = this.value.substring(0, 50); this.dispatchEvent(new Event("input", { bubbles: true })); }, 0)',
+                                    ]),
                                 Textarea::make('content')
-                                    ->label('Contenu complet (pour le popup \'Voir plus\')')
-                                    ->required(),
+                                    ->label('Popup "Voir plus" (contenu complet)*')
+                                    ->nullable()
+                                    ->rows(8)
+                                    ->helperText('⚠️ IMPORTANT : Le bouton "Voir plus" s\'affichera SEULEMENT si ce champ est rempli. Laissez vide si vous ne voulez pas de bouton "Voir plus".'),
                             ])
                             ->orderColumn('order')
                             ->defaultItems(0)

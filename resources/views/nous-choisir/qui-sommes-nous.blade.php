@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Qui sommes-nous ? - AMARINTE')
+@section('mobile_subtitle', 'Qui sommes-nous ?')
 
 @section('footer')
 
@@ -48,7 +49,7 @@
         justify-content: center;
         overflow: hidden;
         margin-top: 65px;
-        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/section_contact.png');
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/section_contact.webp');
         background-size: 100% auto;
         background-position: center;
         background-repeat: no-repeat;
@@ -56,6 +57,18 @@
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+    
+    /* Adaptation mobile */
+    @media (max-width: 768px) {
+        .excellence-header {
+            display: none;
+        }
+        
+        .header-title {
+            font-size: 22px;
+            padding: 20px;
+        }
     }
     
     .header-pattern {
@@ -220,7 +233,7 @@
     .bio-text {
         font-family: 'Jost', sans-serif;
         font-weight: 300; /* LIGHT */
-        font-size: 1.1rem;
+        font-size: 19px;
         line-height: 1.8;
         color: var(--light-text);
     }
@@ -362,7 +375,7 @@
     .interview-answer {
         font-family: 'Jost', sans-serif;
         font-weight: 300; /* LIGHT */
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         line-height: 1.8;
         color: var(--light-text);
         position: relative;
@@ -573,7 +586,15 @@
         }
         
         .interview-answer {
-            padding-left: 0.5rem;
+            font-size: 15px;
+        line-height: 1.4;
+        padding-left: 0.8rem;
+        }
+
+        .bio-text {
+        font-size: 15px;
+        line-height: 1.4;
+        padding-left: 0.8rem;
         }
     }
 </style>
@@ -724,7 +745,7 @@
         <div class="bio-image-container">
             <div class="bio-image-frame">
                 <div class="bio-image">
-                    <img src="{{ asset('images/Annick-3.jpg') }}" alt="Annick SVAY-DELECROIX" class="parallax-element" data-depth-x="5" data-depth-y="5">
+                    <img src="{{ asset('images/Annick-3.avif') }}" alt="Annick SVAY-DELECROIX" class="parallax-element" data-depth-x="5" data-depth-y="5">
                 </div>
                 <div class="bio-image-border"></div>
             </div>
@@ -733,11 +754,7 @@
         <div class="bio-content">
             <h2 class="bio-title">Annick SVAY-DELECROIX</h2>
             <div class="bio-text">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus. Sed porttitor lectus nibh. Vivamus suscipit tortor eget felis porttitor volutpat.</p>
-                
-                <p>Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
-                
-                <p>Curabitur aliquet quam id dui posuere blandit. Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Sed porttitor lectus nibh. Quisque velit nisi, pretium ut lacinia in, elementum id enim.</p>
+                {!! $aboutPage->biography !!}
             </div>
         </div>
     </div>
@@ -753,36 +770,39 @@
         <div class="interview-items-container">
             <div class="interview-item">
                 <div class="interview-question">
-                    Que signifie Amarinte ?
+                    {{ $aboutPage->question_1 }}
                 </div>
                 <div class="interview-answer">
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a.</p>
-                    <p>Vivamus suscipit tortor eget felis porttitor volutpat. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Proin eget tortor risus. Donec rutrum congue leo eget malesuada.</p>
+                    {!! $aboutPage->answer_1 !!}
                 </div>
             </div>
             
             <div class="interview-item">
                 <div class="interview-question">
-                    Quelle est votre approche ?
+                    {{ $aboutPage->question_2 }}
                 </div>
                 <div class="interview-answer">
-                    <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Curabitur aliquet quam id dui posuere blandit. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel.</p>
-                    <p>Nulla quis lorem ut libero malesuada feugiat. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel.</p>
+                    {!! $aboutPage->answer_2 !!}
                 </div>
             </div>
             
             <div class="interview-item">
                 <div class="interview-question">
-                    Comment définissez-vous votre vision ?
+                    {{ $aboutPage->question_3 }}
                 </div>
                 <div class="interview-answer">
-                    <p>Sed porttitor lectus nibh. Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin eget tortor risus.</p>
-                    <p>Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Vivamus suscipit tortor eget felis porttitor volutpat. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.</p>
+                    {!! $aboutPage->answer_3 !!}
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<!-- Section image uniquement mobile -->
+<section class="photo-about mobile-only">
+    <img src="{{ asset('images/mobile/quisommesnous.png') }}" alt="Photo about">
+</section>
+
 
 <!-- Indicateur de défilement -->
 <div class="scroll-indicator">

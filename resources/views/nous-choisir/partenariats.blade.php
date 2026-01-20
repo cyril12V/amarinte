@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Partenariats - AMARINTE')
+@section('mobile_subtitle', 'Partenariats')
 
 @section('footer')
 
@@ -58,7 +59,7 @@
     .header-content {
         width: 100%;
         height: 49vh;
-        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/partenariats.png');
+        background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('../images/partenariats.webp');
         background-size: 100% auto;
         background-position: center;
         background-repeat: no-repeat;
@@ -66,6 +67,160 @@
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .header-title {
+        font-family: 'AUDREY', 'Jost', sans-serif;
+        font-size: 42px;
+        color: white;
+        letter-spacing: 4px;
+        font-weight: normal;
+        text-transform: uppercase;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.7), 0 4px 15px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.8);
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .header-title::after {
+        content: "";
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background-color: white;
+        border-radius: 3px;
+    }
+    
+    /* Header mobile spécifique */
+    .mobile-page-header {
+        display: none;
+        background: linear-gradient(135deg, #72717c 0%, #5c9bd6 100%);
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+        margin-top: 50px;
+        min-height: 100px;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .mobile-page-title {
+        font-family: 'AUDREY', 'Jost', sans-serif;
+        font-size: 22px;
+        color: white;
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* Image intro prestation - cachée sur desktop */
+    .prestation-intro-image.mobile-only {
+        display: none;
+    }
+
+    /* Règles d'affichage desktop/mobile */
+    .mobile-only {
+        display: none;
+    }
+
+    /* Adaptation mobile */
+    @media (max-width: 768px) {
+        .mobile-page-header {
+            display: flex !important;
+        }
+        
+        /* Masquer le header desktop sur mobile */
+        .partnership-header,
+        .excellence-header {
+            display: none !important;
+        }
+        
+        /* Améliorer l'affichage mobile des partenaires */
+        .partners-section {
+            padding: 3rem 0;
+        }
+        
+        .partners-container {
+            padding: 0 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .partners-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            margin-left: 0;
+            transform: none;
+            text-align: center;
+        }
+        
+        .partners-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            max-width: 200px;
+            margin: 0 auto;
+            padding: 0;
+            align-items: center;
+            width: auto;
+        }
+        
+        .partner-item {
+            width: 180px;
+            height: 160px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin: 0;
+        }
+        
+        .partner-logo {
+            width: 100px;
+            height: 60px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .partner-name {
+            font-size: 0.9rem;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+        
+        .header-content {
+            height: 25vh;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+        
+        .header-title {
+            font-size: 22px;
+            padding: 20px;
+        }
+
+        /* Image intro prestation - visible sur mobile */
+        .prestation-intro-image.mobile-only {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto 20px auto;
+            overflow: hidden;
+        }
+        
+        .prestation-intro-image.mobile-only img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .mobile-only {
+            display: block !important;
+        }
     }
 
    
@@ -170,8 +325,7 @@
         margin-left: 50%;
         transform: translateX(-50%);
         letter-spacing: 1px;
-        opacity: 0;
-        animation: fadeIn 0.8s ease forwards;
+        opacity: 1;
     }
     
     .partners-title::before {
@@ -193,16 +347,35 @@
         top: 50%;
         left: calc(100% + 20px);
     }
+
+    /* Styles pour le texte introductif */
+    .partners-intro {
+        max-width: 800px;
+        margin: 0 auto 3rem;
+        text-align: left;
+        padding: 0 2rem;
+    }
+
+    .partners-intro p {
+        margin-bottom: 0;
+        font-style: normal;
+        font-size: 19px;
+        font-family: 'Jost', sans-serif;
+        font-weight: 300;
+        color: #333;
+        position: relative;
+        padding-left: 1.9rem;
+        margin-left: -3%;
+    }
     
     .partners-grid {
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 160px));
+        gap: 3.5rem;
         max-width: 1000px;
         margin: 0 auto;
-        justify-items: center;
+        justify-content: center;
         align-items: start;
-        margin-left: calc(50% + -550px);        
     }
     
     .partner-item {
@@ -212,8 +385,8 @@
         box-shadow: var(--shadow-md);
         transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.8s ease;
         position: relative;
-        opacity: 0;
-        transform: translateY(40px);
+        opacity: 1;
+        transform: translateY(0);
         border: 1px solid rgba(0, 0, 0, 0.03);
         display: flex;
         flex-direction: column;
@@ -222,6 +395,7 @@
         text-align: center;
         width: 160px;
         height: 150px;
+        flex-shrink: 0;
     }
     
     .partner-item::before {
@@ -346,47 +520,13 @@
     /* Responsive */
     @media (max-width: 1200px) {
         .partners-grid {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.2rem;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 160px));
+            gap: 2rem;
             max-width: 800px;
         }
         
         .partner-item {
             width: 160px;
-        }
-        
-        /* Centrer les derniers éléments pour écrans moyens */
-        .partner-item:nth-child(5):nth-last-child(4),
-        .partner-item:nth-child(6):nth-last-child(3),
-        .partner-item:nth-child(7):nth-last-child(2),
-        .partner-item:nth-child(8):nth-last-child(1) {
-            grid-column: span 1;
-        }
-        
-        /* Si 5 éléments total, centrer le 5ème */
-        .partner-item:nth-child(5):nth-last-child(1) {
-            grid-column: 2 / 4;
-        }
-        
-        /* Si 6 éléments total, centrer les 5ème et 6ème */
-        .partner-item:nth-child(5):nth-last-child(2) {
-            grid-column: 1 / 2;
-        }
-        .partner-item:nth-child(6):nth-last-child(1) {
-            grid-column: 4 / 5;
-        }
-        
-        /* Si 7 éléments total, centrer le 7ème */
-        .partner-item:nth-child(7):nth-last-child(1) {
-            grid-column: 2 / 4;
-        }
-        
-        /* Si 8 éléments total, centrer les 7ème et 8ème */
-        .partner-item:nth-child(7):nth-last-child(2) {
-            grid-column: 1 / 2;
-        }
-        .partner-item:nth-child(8):nth-last-child(1) {
-            grid-column: 4 / 5;
         }
         
         .section-accent {
@@ -404,8 +544,9 @@
         }
         
         .partners-grid {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 160px));
+            gap: 1.5rem;
+            max-width: 650px;
         }
         
         .partner-item {
@@ -450,23 +591,27 @@
         }
         
         .intro-container, .partners-container {
-            padding: 0 2rem;
+            padding: 0 1rem;
         }
         
         .partners-grid {
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 200px;
+            margin: 0 auto;
+            align-items: center;
         }
         
         .partner-item {
-            width: 140px;
-            height: 120px;
-            padding: 1rem;
+            width: 180px;
+            height: 140px;
+            padding: 1.5rem;
         }
         
         .partner-logo {
-            width: 80px;
-            height: 60px;
+            width: 90px;
+            height: 70px;
         }
         
         .partners-title::before,
@@ -475,12 +620,19 @@
         }
         
         .partner-name {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
         }
         
         .scroll-indicator {
             bottom: 2rem;
             right: 2rem;
+        }
+        .partners-intro {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    text-align: left;
+    padding: 0 2rem;
+    line-height: 1.4;
         }
     }
     
@@ -498,58 +650,53 @@
             display: none;
         }
         
+        .partners-container {
+            padding: 0 1rem;
+        }
+        
         .partners-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            max-width: 180px;
+            margin: 0 auto;
+            align-items: center;
         }
         
         .partner-item {
-            width: 130px;
-            height: 110px;
-            padding: 0.8rem;
+            width: 160px;
+            height: 130px;
+            padding: 1rem;
         }
         
         .partner-logo {
-            width: 70px;
-            height: 50px;
+            width: 80px;
+            height: 60px;
         }
         
         .partner-name {
-            font-size: 0.75rem;
+            font-size: 0.8rem;
         }
-    }
-
-    /* Centrer les 3 derniers éléments sur la deuxième ligne */
-    /* Pour 8 éléments : 5 sur la première ligne, 3 centrés sur la deuxième */
-    .partner-item:nth-child(6):nth-last-child(3) {
-        grid-column: 2 / 3;
-        grid-row: 2;
-    }
-
-    .partner-item:nth-child(7):nth-last-child(2) {
-        grid-column: 3 / 4;
-        grid-row: 2;
-    }
-
-    .partner-item:nth-child(8):nth-last-child(1) {
-        grid-column: 4 / 5;
-        grid-row: 2;
-    }
-    
-    /* Si seulement 6 éléments, centrer le 6ème */
-    .partner-item:nth-child(6):nth-last-child(1) {
-        grid-column: 2 / 4;
-        grid-row: 2;
-    }
-    
-    /* Si seulement 7 éléments, centrer les 6ème et 7ème */
-    .partner-item:nth-child(6):nth-last-child(2) {
-        grid-column: 2 / 3;
-        grid-row: 2;
-    }
-    .partner-item:nth-child(7):nth-last-child(1) {
-        grid-column: 4 / 5;
-        grid-row: 2;
+        .partners-intro {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    text-align: left;
+    padding: 0 2rem;
+    line-height: 1.4;
+        }
+        
+        .partners-intro p {
+            margin-bottom: 0;
+            font-style: normal;
+            font-size: 15px;
+            line-height: 1.4;
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            color: #333;
+            position: relative;
+            padding-left: 1.9rem;
+            margin-left: -9%;
+        }
     }
 </style>
 @endsection
@@ -661,48 +808,58 @@
 @endsection
 
 @section('content')
+<!-- Header mobile spécifique -->
+<div class="mobile-page-header">
+    <h1 class="mobile-page-title">{{ $partnershipIntro ? $partnershipIntro->title : 'Partenariats' }}</h1>
+</div>
+
 <!-- Header -->
-<header class="partnership-header">
+<header class="excellence-header">
     <div class="header-pattern"></div>
     <div class="header-content">
-        <h1 class="header-title"></h1>
+        <h1 class="header-title">{{ $partnershipIntro ? $partnershipIntro->title : 'Partenariats' }}</h1>
     </div>
 </header>
 
-<!-- Section introduction -->
-<section class="intro-section">
-    <div class="section-accent accent-intro">COLLABORATIONS</div>
-    
-    <div class="intro-container">
-        <div class="intro-content">
-            <h2 class="intro-subtitle">{{ $introSection->title }}</h2>
-            <div class="intro-text">
-                {!! $introSection->content !!}
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Image mobile sous header -->
+<div class="prestation-intro-image mobile-only">
+    <img src="{{ asset('images/mobile/partenariats.png') }}" alt="Partenariats">
+</div>
 
 <!-- Section partenaires -->
 <section class="partners-section">
     <div class="section-accent accent-partners">RÉSEAU</div>
     
     <div class="partners-container">
-        <h2 class="partners-title">Nos partenaires</h2>
+        <!-- Texte introductif -->
+        <div class="partners-intro">
+            @if($partnershipIntro)
+                <p>{{ $partnershipIntro->content }}</p>
+            @else
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+            @endif
+        </div>
         
         <div class="partners-grid">
-            @foreach($partnerships as $partnership)
-            <div class="partner-item">
-                @if($partnership->logo)
-                    <img src="{{ asset('storage/' . $partnership->logo) }}" alt="{{ $partnership->name }}" class="partner-logo">
-                @else
-                    <div style="width: 180px; height: 120px; display: flex; align-items: center; justify-content: center; background-color: #f5f7f9; margin-bottom: 1rem;">
-                        <span style="color: #999;">Logo</span>
-                    </div>
-                @endif
-                <div class="partner-name">{{ $partnership->name }}</div>
-            </div>
-            @endforeach
+            @if($partnerships->count() > 0)
+                @foreach($partnerships as $partnership)
+                <div class="partner-item">
+                    @if($partnership->logo)
+                        <img src="{{ asset('storage/' . $partnership->logo) }}" alt="{{ $partnership->name }}" class="partner-logo">
+                    @else
+                        <div style="width: 180px; height: 120px; display: flex; align-items: center; justify-content: center; background-color: #f5f7f9; margin-bottom: 1rem;">
+                            <span style="color: #999;">Logo</span>
+                        </div>
+                    @endif
+                    <div class="partner-name">{{ $partnership->name }}</div>
+                </div>
+                @endforeach
+            @else
+                <div style="text-align: center; padding: 40px; color: #999;">
+                    <p>Aucun partenaire actif trouvé dans la base de données.</p>
+                    <p><small>Vérifiez que des partenaires sont créés et actifs dans l'administration.</small></p>
+                </div>
+            @endif
         </div>
     </div>
 </section>

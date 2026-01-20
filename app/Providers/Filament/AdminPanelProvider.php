@@ -18,6 +18,8 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use App\Filament\Resources\StatsResource\Widgets\DashboardStatsOverview;
+use Illuminate\Http\Request;
+use App\Http\Middleware\AdminSecurity;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -28,10 +30,16 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('Amarinte')
+            ->brandName('AMARINTE')
+            ->brandLogo(asset('images/logoarbre.webp'))
+            ->favicon(asset('images/logoarbre.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Slate,
             ])
+            ->passwordReset()
+            ->emailVerification()
+            // Sécurité pour la production
+            ->authGuard('web')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -51,9 +59,13 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+                AdminSecurity::class, // Sécurité admin personnalisée
             ])
             ->authMiddleware([
                 Authenticate::class,
-            ]);
+            ])
+            // Autoriser l'accès en production
+            ->domain(null)
+            ->tenantBillingProvider(null);
     }
 }

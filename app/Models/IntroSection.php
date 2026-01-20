@@ -13,5 +13,6 @@ class IntroSection extends Model
         'page',
         'title',
         'content',
+        'status',
     ];
 }
